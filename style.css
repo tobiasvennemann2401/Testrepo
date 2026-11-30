@@ -1,0 +1,64 @@
+:root {
+  --board-size: 480px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #2b2b2b;
+  font-family: system-ui, sans-serif;
+}
+
+.board {
+  position: relative;
+  width: var(--board-size);
+  height: var(--board-size);
+  border: 2px solid #1a1a1a;
+  box-sizing: content-box;
+}
+
+.square {
+  position: absolute;
+  box-sizing: border-box;
+}
+
+.square.light {
+  background: #eeeed2;
+}
+
+.square.dark {
+  background: #769656;
+}
+
+.piece {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 12.5%;
+  height: 12.5%;
+  font-size: calc(var(--board-size) / 8 * 0.72);
+  line-height: 1;
+  user-select: none;
+  cursor: grab;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+
+.piece.dragging {
+  cursor: grabbing;
+  z-index: 10;
+}
+
+.piece.white {
+  color: #fdfdfd;
+  -webkit-text-stroke: 1px #333;
+}
+
+.piece.black {
+  color: #111;
+}
+
